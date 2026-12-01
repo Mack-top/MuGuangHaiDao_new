@@ -1,0 +1,22 @@
+# 本地真实凭证与配置 —— 不得入库
+.env
+.env.*
+!.env.example
+config.local.json
+config.local.yaml
+config.local.yml
+**/config.local.*
+**/secure_store/
+
+# 私钥与证书
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+
+# 运行时产物
+__pycache__/
+*.pyc
+*.log
+.DS_Store

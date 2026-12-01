@@ -1,0 +1,28 @@
+# 占位符模板。请复制为 config.local.yaml 后填写；本文件不得写入真实凭证。
+# 复制规则见 README.md；授权边界见 ../00_规范与说明/03_合规与授权边界.md
+
+platform: "<wxmini|app|game|common>"
+tool: "<TOOL_NAME>"
+
+input:
+  path: "<INPUT_DIR_OR_FILE>"
+  expected_sha256: "<EXPECTED_SHA256|待校验>"
+
+output:
+  path: "<OUTPUT_DIR>"
+  overwrite: false
+
+credentials:
+  app_id: "${APP_ID}"
+  api_key: "${API_KEY}"
+  access_token: "${ACCESS_TOKEN}"
+  private_key_path: "${PRIVATE_KEY_PATH}"
+  note: "真实值只放本地 .env 或 secure_store，不得写入本文件"
+
+network:
+  enabled: false
+  proxy: "<PROXY_URL|留空>"
+
+authorization:
+  basis: "<自有|书面授权|公开接口>"
+  reference: "<AUTH_DOC_ID|不适用>"
