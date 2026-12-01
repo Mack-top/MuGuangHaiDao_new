@@ -1,0 +1,90 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "暮光海岛·主岛经营",
+        "navigationBarBackgroundColor": "#0f172a",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/cultivate/index",
+      "style": {
+        "navigationBarTitleText": "露珠孵化屋·蘑菇图鉴",
+        "navigationBarBackgroundColor": "#0f172a",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/beach/index",
+      "style": {
+        "navigationBarTitleText": "黄金沙滩·晶矿·远航雷达",
+        "navigationBarBackgroundColor": "#0f172a",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/contest/index",
+      "style": {
+        "navigationBarTitleText": "海岛争夺战·排行榜",
+        "navigationBarBackgroundColor": "#0f172a",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/activity/index",
+      "style": {
+        "navigationBarTitleText": "活动中心·战令·背包",
+        "navigationBarBackgroundColor": "#0f172a",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/gm/index",
+      "style": {
+        "navigationBarTitleText": "GM调试台 (DebugGmPanel)",
+        "navigationBarBackgroundColor": "#0f172a",
+        "navigationBarTextStyle": "white"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "暮光海岛",
+    "navigationBarBackgroundColor": "#0f172a",
+    "backgroundColor": "#090d16"
+  },
+  "tabBar": {
+    "color": "#94a3b8",
+    "selectedColor": "#f59e0b",
+    "backgroundColor": "#0f172a",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "主岛建筑"
+      },
+      {
+        "pagePath": "pages/cultivate/index",
+        "text": "孵化繁育"
+      },
+      {
+        "pagePath": "pages/beach/index",
+        "text": "沙滩远征"
+      },
+      {
+        "pagePath": "pages/contest/index",
+        "text": "争夺战"
+      },
+      {
+        "pagePath": "pages/activity/index",
+        "text": "活动战令"
+      },
+      {
+        "pagePath": "pages/gm/index",
+        "text": "GM控制台"
+      }
+    ]
+  }
+}

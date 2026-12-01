@@ -1,0 +1,78 @@
+{
+  "pages": [
+    {
+      "path": "src/pages/island/index",
+      "style": {
+        "navigationBarTitleText": "暮光海岛 · 主岛经营",
+        "navigationBarBackgroundColor": "#0f172a",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "src/pages/cultivate/index",
+      "style": {
+        "navigationBarTitleText": "菇菇孵化与双亲培育 (UIPeiYu)",
+        "navigationBarBackgroundColor": "#0f172a",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "src/pages/port/index",
+      "style": {
+        "navigationBarTitleText": "贸易船港口·订单·雷达",
+        "navigationBarBackgroundColor": "#0f172a",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "src/pages/beach/index",
+      "style": {
+        "navigationBarTitleText": "暮光沙滩夺宝与小队争夺战",
+        "navigationBarBackgroundColor": "#0f172a",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "src/pages/gm/index",
+      "style": {
+        "navigationBarTitleText": "GM调试与223指定账号登录",
+        "navigationBarBackgroundColor": "#0f172a",
+        "navigationBarTextStyle": "white"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "暮光海岛",
+    "navigationBarBackgroundColor": "#0f172a",
+    "backgroundColor": "#020617"
+  },
+  "tabBar": {
+    "color": "#94a3b8",
+    "selectedColor": "#fbbf24",
+    "backgroundColor": "#090d16",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "src/pages/island/index",
+        "text": "主岛"
+      },
+      {
+        "pagePath": "src/pages/cultivate/index",
+        "text": "培育"
+      },
+      {
+        "pagePath": "src/pages/port/index",
+        "text": "港口"
+      },
+      {
+        "pagePath": "src/pages/beach/index",
+        "text": "夺宝"
+      },
+      {
+        "pagePath": "src/pages/gm/index",
+        "text": "GM台"
+      }
+    ]
+  }
+}

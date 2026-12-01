@@ -1,0 +1,41 @@
+{
+  "name": "暮光海岛 (MuGuangHaiDao)",
+  "appid": "__UNI__MUGUANG223",
+  "description": "暮光海岛 (Twilight Island) 微信小程序与H5跨端工程 - 逆向还原自 wx40672c6f884bb771 (v222/v223)",
+  "versionName": "2.2.3",
+  "versionCode": "223",
+  "transformPx": false,
+  "networkTimeout": {
+    "request": 5000,
+    "connectSocket": 5000,
+    "uploadFile": 5000,
+    "downloadFile": 500000
+  },
+  "mp-weixin": {
+    "appid": "wx40672c6f884bb771",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "minified": true
+    },
+    "usingComponents": true,
+    "optimization": {
+      "subPackages": true
+    }
+  },
+  "h5": {
+    "title": "暮光海岛 MuGuangHaiDao",
+    "router": {
+      "mode": "hash"
+    },
+    "devServer": {
+      "port": 5173,
+      "proxy": {
+        "/api": {
+          "target": "http://localhost:3000",
+          "changeOrigin": true
+        }
+      }
+    }
+  }
+}

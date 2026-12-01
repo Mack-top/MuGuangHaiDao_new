@@ -1,0 +1,32 @@
+{
+  "name": "暮光海岛",
+  "appid": "__UNI__MUGUANG_223",
+  "description": "暮光海岛 (原包 wx40672c6f884bb771 v222/v223 逆向还原跨端应用)",
+  "versionName": "1.0.223",
+  "versionCode": "223",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "<APP_ID>",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "h5": {
+    "title": "暮光海岛 · H5跨端客户端",
+    "router": {
+      "mode": "hash"
+    },
+    "devServer": {
+      "port": 5173,
+      "proxy": {
+        "/api": {
+          "target": "http://127.0.0.1:3000",
+          "changeOrigin": true
+        }
+      }
+    }
+  }
+}
