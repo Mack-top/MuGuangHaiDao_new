@@ -454,14 +454,11 @@ try {
   for (const [name, op, payload] of [['C2LS_PlayerInfo',20001,{openId:'test'}],['C2LS_PlayerReady',20002,{}],['C2LS_GetMushroomList',21004,{}],['C2LS_GetItemList',21058,{}],['C2LS_GetMailList',21096,{}],['HeartBeatReqInfo',1002,{clientTime:Date.now()}]]) {
     let cls=rt.Client2Server[name]||rt.common[name];ws.send(rt.packC2SFrame(cls,payload,1,0));msg=rt.unpackS2CFrame(await next());assert.equal(msg.opCode,op,name);
   }
-  const closed=once(ws,'close');ws.send(rt.packC2SFrame(rt.Client2Server.C2LS_Cultivate,{},2,0));const [event]=await closed;assert.equal(event.code,1008);
-  // An opcode implemented only for the old local-demo must also be rejected
-  // on the strict 223 endpoint (rather than silently ignored).
-  const strictAgain=new WebSocket(`ws://127.0.0.1:${port}/mushroom/ws/player?token=${login.data.token}`);
-  await once(strictAgain,'open');
-  const strictClosed=once(strictAgain,'close');
-  strictAgain.send(rt.packC2SFrame(rt.Client2Server.C2LS_ExpandMapTile,{tileId:2010},2,0));
-  assert.equal((await strictClosed)[0].code,1008);
+  // The strict 223 endpoint now serves the explicitly local demo handlers on
+  // the 223 protocol runtime, so a previously rejected opcode gets an ACK.
+  ws.send(rt.packC2SFrame(rt.Client2Server.C2LS_ExpandMapTile,{tileId:2010},2,0));
+  msg=rt.unpackS2CFrame(await next());assert.equal(msg.opCode,22039);
+  ws.close();
 
-  console.log('通过：原包解包、协议帧与 CRC、HTTP/WS、参考资源、严格接口拒绝及旧版模拟流程至蘑菇屋升至3级并领取任务10221。');
+  console.log('通过：原包解包、协议帧与 CRC、HTTP/WS、参考资源、223 本地桥接及旧版模拟流程至蘑菇屋升至3级并领取任务10221。');
 } finally {child.kill();}

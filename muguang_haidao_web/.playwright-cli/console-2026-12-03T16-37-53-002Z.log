@@ -1,0 +1,270 @@
+[    2346ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:3000/favicon.ico:0
+[   11493ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:3000/play/wx-polyfill.js:876
+[   11590ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 750, screenHeight: 1334} @ http://127.0.0.1:3000/play/game.js:16685
+[   11786ms] [WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input @ http://127.0.0.1:3000/play/:3
+[   11899ms] [LOG] [label-plus] load materials success. @ http://127.0.0.1:3000/play/game.js:12698
+[   11961ms] [TIMEEND] LoadScene db://assets/scene/main.scene: 60.733154296875 ms @ http://127.0.0.1:3000/play/game.js:7953
+[   12221ms] [LOG] [wx-polyfill] subpackage evaluated OK, System modules registered: 1152 @ http://127.0.0.1:3000/play/wx-polyfill.js:387
+[   12499ms] [WARNING] [wx-polyfill] missing module: buffer -> buffer.js @ http://127.0.0.1:3000/play/:3
+[   12500ms] [WARNING] [wx-polyfill] missing module: long -> long.js @ http://127.0.0.1:3000/play/:3
+[   12501ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:3000/play/:3
+[   12502ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:3000/play/:3
+[   12511ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://ipv6-log.tanwan.com/ @ http://127.0.0.1:3000/play/:3
+[   12515ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://api.datanexus.qq.com/data-nexus-config/v1/sdk/config/get @ http://127.0.0.1:3000/play/:3
+[   12516ms] [LOG] [TwG] [systemInfo ::, Object] @ :1091
+[   12517ms] [LOG] [TwG] [ipv6 res err: , Object] @ :1091
+[   12518ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://api.datanexus.qq.com/data-nexus-trace/log @ http://127.0.0.1:3000/play/:3
+[   12526ms] [LOG] [wx-polyfill][REJECTION] {errMsg: request:fail demo-blocked https://api.datanexus.qq.com/data-nexus-config/v1/sdk/config/get} @ http://127.0.0.1:3000/play/wx-polyfill.js:15
+[   12528ms] Object
+[   12736ms] [TIMEEND] LoadScene game: 218.89111328125 ms @ http://127.0.0.1:3000/play/game.js:7953
+[   12750ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://xyxapi.tanwan.com/wx/init @ http://127.0.0.1:3000/play/:3
+[   12752ms] [LOG] [TwG] [init error ::, request:fail demo-blocked https://xyxapi.tanwan.com/wx/init] @ :1091
+[   12752ms] [LOG] {ios_recharge: true, and_recharge: true} @ :748
+[   12752ms] [LOG] [TwG] [createVideoReward : , Object] @ :1091
+[   15115ms] [WARNING] [wx-polyfill] wx.login called — local test code, not a WeChat identity @ http://127.0.0.1:3000/play/:3
+[   15116ms] [LOG] [wx-polyfill][DEMO] 拦截登录请求 -> 注入模拟会话 @ http://127.0.0.1:3000/play/wx-polyfill.js:215
+[   15219ms] [INFO] [TwG][2026-12-03T16:38:08.220Z][Business] Login success: {uid: 100001, isNew: 0, isReactiveUser: 0, platform: wx} @ :1070
+[   15220ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://xyxapi.tanwan.com/wx/init @ http://127.0.0.1:3000/play/:3
+[   15220ms] [LOG] [TwG] [heartbeat close notfound] @ :1091
+[   15221ms] [LOG] [wx-polyfill][DEMO] 拦截平台登录 /api/client/login -> 注入游戏会话 @ http://127.0.0.1:3000/play/wx-polyfill.js:197
+[   15222ms] [LOG] [TwG] [init error ::, request:fail demo-blocked https://xyxapi.tanwan.com/wx/init] @ :1091
+[   15307ms] [LOG] platform login: {uid: 100001, token: mock_game_token_100001, openId: mock_openid_100001, expireMs: 1796402288223} @ :1349
+[   15309ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://shu.easygame2021.com/config?appid=a49616d886d14008abe8e16073f099b9 @ http://127.0.0.1:3000/play/:3
+[   15313ms] [LOG] [local-demo] local WebSocket ws://127.0.0.1:3000/local-demo/mushroom/ws/player?token=[local]&session=&login_type=0&bn=2548&msg_no=0&msg_version=3 @ http://127.0.0.1:3000/play/wx-polyfill.js:314
+[   15313ms] [LOG] [wx-polyfill][WS] connect -> local demo @ http://127.0.0.1:3000/play/wx-polyfill.js:316
+[   15515ms] [LOG] [wx-polyfill][WS] OPEN @ http://127.0.0.1:3000/play/wx-polyfill.js:349
+[   15516ms] [LOG] socket 创建连接成功 1 undefined connectSocket:ok @ :1253
+[   15516ms] [LOG] socket 服务器连接已打开 1 @ :1253
+[   15517ms] [LOG] [wx-polyfill][WS] recv object 50 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   15522ms] [LOG] [wx-polyfill][WS] send object 43 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   15523ms] [LOG] [wx-polyfill][WS] send object 35 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   15526ms] [LOG] [wx-polyfill][WS] recv object 56 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   15532ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   15533ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   15534ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   15534ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   15538ms] [LOG] [wx-polyfill][WS] recv object 18 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   15547ms] [LOG] [wx-polyfill][WS] recv object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   15548ms] [LOG] [wx-polyfill][WS] recv object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   15550ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   15551ms] [LOG] [wx-polyfill][WS] send object 19 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   15557ms] [LOG] [wx-polyfill][WS] recv object 61 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   15558ms] [LOG] [wx-polyfill][WS] send object 17 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   15559ms] [LOG] [wx-polyfill][WS] recv object 13 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   15562ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://sdklogapi.tanwan.com/v2022/user_game_log @ http://127.0.0.1:3000/play/:3
+[   15562ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   15566ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   15568ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   15653ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   15661ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   15815ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   15820ms] [LOG] [wx-polyfill][WS] recv object 43 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   15820ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   15824ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   15827ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   15830ms] [LOG] [wx-polyfill][WS] recv object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   15834ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   15846ms] [LOG] [wx-polyfill][WS] recv object 141 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   15878ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:3000/mix-game/onlineBoard/board.json?t=29938598:0
+[   15879ms] [WARNING] Download file failed: path: http://127.0.0.1:9234/mix-game/onlineBoard/board.json?t=29938598 message: 404 @ http://127.0.0.1:3000/play/:3
+[   16859ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   16860ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   16867ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   16871ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   16892ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://xyxapi.tanwan.com/wx/user_p_data @ http://127.0.0.1:3000/play/:3
+[   16893ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   16896ms] [INFO] [GameClub] query completed code=-999 @ :740
+[   16904ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   17069ms] [LOG] [wx-polyfill][WS] send object 17 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   17220ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   17223ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   17224ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   17225ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   17372ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   17374ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   17517ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   17522ms] [LOG] [wx-polyfill][WS] recv object 10 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   17668ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   17672ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   17883ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:3000/mix-game/onlineBoard/board.json?t=29938598:0
+[   17883ms] [WARNING] Download file failed: path: http://127.0.0.1:9234/mix-game/onlineBoard/board.json?t=29938598 message: 404 @ http://127.0.0.1:3000/play/:3
+[   19524ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/play/wx-polyfill.js:333
+[   19525ms] [LOG] [wx-polyfill][WS] recv object 10 @ http://127.0.0.1:3000/play/wx-polyfill.js:350
+[   19890ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:3000/mix-game/onlineBoard/board.json?t=29938598:0
+[   19890ms] [WARNING] Download file failed: path: http://127.0.0.1:9234/mix-game/onlineBoard/board.json?t=29938598 message: 404 @ http://127.0.0.1:3000/play/:3
+[   20431ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:3000/reference/:108
+[   20529ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 750, screenHeight: 1334} @ http://127.0.0.1:3000/reference/:108
+[   20700ms] [WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input @ http://127.0.0.1:3000/reference/:109
+[   20851ms] [LOG] [label-plus] load materials success. @ http://127.0.0.1:3000/reference/:108
+[   20924ms] [TIMEEND] LoadScene db://assets/scene/main.scene: 68.876953125 ms @ http://127.0.0.1:3000/reference/game.js:7953
+[   21041ms] [LOG] [wx-polyfill] subpackage evaluated OK, System modules registered: 1152 @ http://127.0.0.1:3000/reference/:108
+[   21145ms] [WARNING] [wx-polyfill] missing module: buffer -> buffer.js @ http://127.0.0.1:3000/reference/:109
+[   21145ms] [WARNING] [wx-polyfill] missing module: long -> long.js @ http://127.0.0.1:3000/reference/:109
+[   21145ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:3000/reference/:109
+[   21145ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:3000/reference/:109
+[   21147ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://ipv6-log.tanwan.com/ @ http://127.0.0.1:3000/reference/:109
+[   21148ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://api.datanexus.qq.com/data-nexus-config/v1/sdk/config/get @ http://127.0.0.1:3000/reference/:109
+[   21149ms] [LOG] [TwG] [systemInfo ::, Object] @ http://127.0.0.1:3000/reference/:108
+[   21151ms] [LOG] [TwG] [ipv6 res err: , Object] @ http://127.0.0.1:3000/reference/:108
+[   21151ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://api.datanexus.qq.com/data-nexus-trace/log @ http://127.0.0.1:3000/reference/:109
+[   21154ms] [LOG] [wx-polyfill][REJECTION] {errMsg: request:fail demo-blocked https://api.datanexus.qq.com/data-nexus-config/v1/sdk/config/get} @ http://127.0.0.1:3000/reference/:108
+[   21154ms] Object
+[   21348ms] [TIMEEND] LoadScene game: 198.83203125 ms @ http://127.0.0.1:3000/reference/game.js:7953
+[   21358ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://xyxapi.tanwan.com/wx/init @ http://127.0.0.1:3000/reference/:109
+[   21358ms] [LOG] [TwG] [init error ::, request:fail demo-blocked https://xyxapi.tanwan.com/wx/init] @ http://127.0.0.1:3000/reference/:108
+[   21359ms] [LOG] {ios_recharge: true, and_recharge: true} @ http://127.0.0.1:3000/reference/:108
+[   21359ms] [LOG] [TwG] [createVideoReward : , Object] @ http://127.0.0.1:3000/reference/:108
+[   22567ms] [WARNING] [wx-polyfill] wx.login called — fake code (server will reject with 40029) @ http://127.0.0.1:3000/reference/:109
+[   22567ms] [LOG] [wx-polyfill][DEMO] 拦截登录请求 -> 注入模拟会话 @ http://127.0.0.1:3000/reference/:108
+[   22669ms] [INFO] [TwG][2026-12-03T16:38:15.670Z][Business] Login success: {uid: 100001, isNew: 0, isReactiveUser: 0, platform: wx} @ :1070
+[   22670ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://xyxapi.tanwan.com/wx/init @ http://127.0.0.1:3000/reference/:109
+[   22670ms] [LOG] [TwG] [heartbeat close notfound] @ http://127.0.0.1:3000/reference/:108
+[   22670ms] [LOG] [wx-polyfill][DEMO] 拦截平台登录 /api/client/login -> 注入游戏会话 @ http://127.0.0.1:3000/reference/:108
+[   22670ms] [LOG] [TwG] [init error ::, request:fail demo-blocked https://xyxapi.tanwan.com/wx/init] @ http://127.0.0.1:3000/reference/:108
+[   22753ms] [LOG] platform login: {uid: 100001, token: mock_game_token_100001, openId: mock_openid_100001, expireMs: 86400000} @ http://127.0.0.1:3000/reference/:108
+[   22754ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://shu.easygame2021.com/config?appid=a49616d886d14008abe8e16073f099b9 @ http://127.0.0.1:3000/reference/:109
+[   38598ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:3000/native223-scene/wx-polyfill.js:801
+[   38738ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 750, screenHeight: 1334} @ http://127.0.0.1:3000/native223-scene/game.js:16685
+[   38987ms] [WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input @ http://127.0.0.1:3000/native223-scene/:3
+[   39136ms] [LOG] [label-plus] load materials success. @ http://127.0.0.1:3000/native223-scene/game.js:12698
+[   39241ms] [TIMEEND] LoadScene db://assets/scene/main.scene: 98.93017578125 ms @ http://127.0.0.1:3000/native223-scene/game.js:7953
+[   39668ms] [LOG] [wx-polyfill] subpackage evaluated OK, System modules registered: 1150 @ http://127.0.0.1:3000/native223-scene/wx-polyfill.js:380
+[   40185ms] [WARNING] [wx-polyfill] missing module: buffer -> buffer.js @ http://127.0.0.1:3000/native223-scene/:3
+[   40186ms] [WARNING] [wx-polyfill] missing module: long -> long.js @ http://127.0.0.1:3000/native223-scene/:3
+[   40187ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:3000/native223-scene/:3
+[   40187ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:3000/native223-scene/:3
+[   40200ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://ipv6-log.tanwan.com/ @ http://127.0.0.1:3000/native223-scene/:3
+[   40206ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://api.datanexus.qq.com/data-nexus-config/v1/sdk/config/get @ http://127.0.0.1:3000/native223-scene/:3
+[   40207ms] [LOG] [TwG] [systemInfo ::, Object] @ :1091
+[   40210ms] [LOG] [TwG] [ipv6 res err: , Object] @ :1091
+[   40211ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://api.datanexus.qq.com/data-nexus-trace/log @ http://127.0.0.1:3000/native223-scene/:3
+[   40217ms] [LOG] [wx-polyfill][REJECTION] {errMsg: request:fail demo-blocked https://api.datanexus.qq.com/data-nexus-config/v1/sdk/config/get} @ http://127.0.0.1:3000/native223-scene/wx-polyfill.js:15
+[   40219ms] Object
+[   40227ms] [ERROR] Please load bundle resources first Error: Please load bundle resources first
+    at h (http://127.0.0.1:3000/native223-scene/game.js:7954:475133)
+    at n (http://127.0.0.1:3000/native223-scene/game.js:7954:476800)
+    at gT (http://127.0.0.1:3000/native223-scene/game.js:7954:476944)
+    at e.sync (http://127.0.0.1:3000/native223-scene/game.js:7954:328530)
+    at dT (http://127.0.0.1:3000/native223-scene/game.js:7954:473697)
+    at e._flow (http://127.0.0.1:3000/native223-scene/game.js:7954:328767)
+    at e.async (http://127.0.0.1:3000/native223-scene/game.js:7954:328704)
+    at http://127.0.0.1:3000/native223-scene/game.js:7954:473196
+    at Array.<anonymous> (http://127.0.0.1:3000/native223-scene/game.js:7954:473205)
+    at http://127.0.0.1:3000/native223-scene/game.js:7954:470007 @ http://127.0.0.1:3000/native223-scene/:3
+[   40228ms] [ERROR] Please load bundle resources first Error: Please load bundle resources first
+    at h (http://127.0.0.1:3000/native223-scene/game.js:7954:475133)
+    at n (http://127.0.0.1:3000/native223-scene/game.js:7954:476800)
+    at gT (http://127.0.0.1:3000/native223-scene/game.js:7954:476944)
+    at e.sync (http://127.0.0.1:3000/native223-scene/game.js:7954:328530)
+    at dT (http://127.0.0.1:3000/native223-scene/game.js:7954:473697)
+    at e._flow (http://127.0.0.1:3000/native223-scene/game.js:7954:328767)
+    at e.async (http://127.0.0.1:3000/native223-scene/game.js:7954:328704)
+    at http://127.0.0.1:3000/native223-scene/game.js:7954:473196
+    at Array.<anonymous> (http://127.0.0.1:3000/native223-scene/game.js:7954:473205)
+    at http://127.0.0.1:3000/native223-scene/game.js:7954:470007 @ http://127.0.0.1:3000/native223-scene/:3
+[   40229ms] [TIMEEND] LoadScene game: 20.5458984375 ms @ http://127.0.0.1:3000/native223-scene/game.js:7953
+[   40229ms] [ERROR] Error: Please load bundle resources first
+    at h (http://127.0.0.1:3000/native223-scene/game.js:7954:475133)
+    at n (http://127.0.0.1:3000/native223-scene/game.js:7954:476800)
+    at gT (http://127.0.0.1:3000/native223-scene/game.js:7954:476944)
+    at e.sync (http://127.0.0.1:3000/native223-scene/game.js:7954:328530)
+    at dT (http://127.0.0.1:3000/native223-scene/game.js:7954:473697)
+    at e._flow (http://127.0.0.1:3000/native223-scene/game.js:7954:328767)
+    at e.async (http://127.0.0.1:3000/native223-scene/game.js:7954:328704)
+    at http://127.0.0.1:3000/native223-scene/game.js:7954:473196
+    at Array.<anonymous> (http://127.0.0.1:3000/native223-scene/game.js:7954:473205)
+    at http://127.0.0.1:3000/native223-scene/game.js:7954:470007 @ http://127.0.0.1:3000/native223-scene/:3
+[   47662ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:3000/native223/wx-polyfill.js:801
+[   47872ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 750, screenHeight: 1334} @ http://127.0.0.1:3000/native223/game.js:16685
+[   48206ms] [WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input @ http://127.0.0.1:3000/native223/:3
+[   48388ms] [LOG] [label-plus] load materials success. @ http://127.0.0.1:3000/native223/game.js:12698
+[   48505ms] [TIMEEND] LoadScene db://assets/scene/main.scene: 110.97802734375 ms @ http://127.0.0.1:3000/native223/game.js:7953
+[   48776ms] [LOG] [wx-polyfill] subpackage evaluated OK, System modules registered: 1153 @ http://127.0.0.1:3000/native223/wx-polyfill.js:380
+[   48966ms] [WARNING] [wx-polyfill] missing module: buffer -> buffer.js @ http://127.0.0.1:3000/native223/:3
+[   48966ms] [WARNING] [wx-polyfill] missing module: long -> long.js @ http://127.0.0.1:3000/native223/:3
+[   48967ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:3000/native223/:3
+[   48967ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:3000/native223/:3
+[   48968ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://ipv6-log.tanwan.com/ @ http://127.0.0.1:3000/native223/:3
+[   48969ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://api.datanexus.qq.com/data-nexus-config/v1/sdk/config/get @ http://127.0.0.1:3000/native223/:3
+[   48970ms] [LOG] [TwG] [systemInfo ::, Object] @ :1091
+[   48972ms] [LOG] [TwG] [ipv6 res err: , Object] @ :1091
+[   48973ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://api.datanexus.qq.com/data-nexus-trace/log @ http://127.0.0.1:3000/native223/:3
+[   48977ms] [LOG] [wx-polyfill][REJECTION] {errMsg: request:fail demo-blocked https://api.datanexus.qq.com/data-nexus-config/v1/sdk/config/get} @ http://127.0.0.1:3000/native223/wx-polyfill.js:15
+[   48978ms] Object
+[   49301ms] [TIMEEND] LoadScene game: 330.4970703125 ms @ http://127.0.0.1:3000/native223/game.js:7953
+[   49326ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://xyxapi.tanwan.com/wx/init @ http://127.0.0.1:3000/native223/:3
+[   49328ms] [LOG] [TwG] [init error ::, request:fail demo-blocked https://xyxapi.tanwan.com/wx/init] @ :1091
+[   49329ms] [LOG] {ios_recharge: true, and_recharge: true} @ :748
+[   49329ms] [LOG] [TwG] [createVideoReward : , Object] @ :1091
+[   51204ms] [WARNING] [wx-polyfill] wx.login called — fake code (server will reject with 40029) @ http://127.0.0.1:3000/native223/:3
+[   51206ms] [LOG] [wx-polyfill][LOCAL-BRIDGE] 拦截 SDK 登录 /wx/authorized -> 本地演示账号 @ http://127.0.0.1:3000/native223/wx-polyfill.js:205
+[   51292ms] [INFO] [TwG][2026-12-03T16:38:44.293Z][Business] Login success: {uid: 100001, isNew: 0, isReactiveUser: 0, platform: wx} @ :1070
+[   51293ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://xyxapi.tanwan.com/wx/init @ http://127.0.0.1:3000/native223/:3
+[   51294ms] [LOG] [TwG] [heartbeat close notfound] @ :1091
+[   51295ms] [LOG] [TwG] [init error ::, request:fail demo-blocked https://xyxapi.tanwan.com/wx/init] @ :1091
+[   51301ms] [LOG] platform login: {uid: 100001, token: mock_game_token_100001, openId: mock_openid_100001, expireMs: 1796402324300} @ :1349
+[   51305ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://shu.easygame2021.com/config?appid=a49616d886d14008abe8e16073f099b9 @ http://127.0.0.1:3000/native223/:3
+[   51310ms] [LOG] [wx-polyfill][LOCAL-BRIDGE] 游戏服 WebSocket -> 本地端点 @ http://127.0.0.1:3000/native223/wx-polyfill.js:307
+[   51310ms] [LOG] [wx-polyfill][WS] connect -> ws://127.0.0.1:3000/mushroom/ws/player?token=mock_game_token_100001&session=&login_type=0&bn=2552&msg_no=0&msg_version=3 @ http://127.0.0.1:3000/native223/wx-polyfill.js:309
+[   51319ms] [LOG] [wx-polyfill][WS] OPEN @ http://127.0.0.1:3000/native223/wx-polyfill.js:342
+[   51319ms] [LOG] socket 创建连接成功 1 undefined connectSocket:ok @ :1253
+[   51319ms] [LOG] socket 服务器连接已打开 1 @ :1253
+[   51321ms] [LOG] [wx-polyfill][WS] recv object 50 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   51327ms] [LOG] [wx-polyfill][WS] send object 43 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   51328ms] [LOG] [wx-polyfill][WS] send object 35 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   51331ms] [LOG] [wx-polyfill][WS] recv object 58 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   51338ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   51339ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   51339ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   51340ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   51344ms] [LOG] [wx-polyfill][WS] recv object 18 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   51358ms] [LOG] [wx-polyfill][WS] recv object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   51359ms] [LOG] [wx-polyfill][WS] recv object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   51361ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   51362ms] [LOG] [wx-polyfill][WS] send object 19 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   51371ms] [LOG] [wx-polyfill][WS] recv object 61 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   51373ms] [LOG] [wx-polyfill][WS] send object 17 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   51374ms] [LOG] [wx-polyfill][WS] recv object 13 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   51378ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://sdklogapi.tanwan.com/v2022/user_game_log @ http://127.0.0.1:3000/native223/:3
+[   51379ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   51385ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   51387ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   51465ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   51475ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   51656ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   51663ms] [LOG] [wx-polyfill][WS] recv object 43 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   51664ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   51669ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   51671ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   51675ms] [LOG] [wx-polyfill][WS] recv object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   51681ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   51683ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://incubator-static.easygame2021.com/mix-game/onlineBoard/board.json?t=29938598 @ http://127.0.0.1:3000/native223/:3
+[   51692ms] [WARNING] Download file failed: path: https://incubator-static.easygame2021.com/mix-game/onlineBoard/board.json?t=29938598 message: request:fail demo-blocked https://incubator-static.easygame2021.com/mix-game/onlineBoard/board.json?t=29938598 @ http://127.0.0.1:3000/native223/:3
+[   51705ms] [LOG] [wx-polyfill][WS] recv object 141 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   52970ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   52971ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   52981ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   52986ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   53015ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://xyxapi.tanwan.com/wx/user_p_data @ http://127.0.0.1:3000/native223/:3
+[   53023ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   53025ms] [INFO] [GameClub] query completed code=-999 @ :740
+[   53039ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   53215ms] [LOG] [wx-polyfill][WS] send object 17 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   53331ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   53338ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   53344ms] [LOG] [wx-polyfill][WS] recv object 10 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   53354ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   53355ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   53363ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   53476ms] [ERROR] t.onSeeked is not a function TypeError: t.onSeeked is not a function
+    at new e (http://127.0.0.1:3000/native223/game.js:7956:386014)
+    at http://127.0.0.1:3000/native223/game.js:7956:387290 @ http://127.0.0.1:3000/native223/:3
+[   53477ms] [ERROR] t.onSeeked is not a function TypeError: t.onSeeked is not a function
+    at new e (http://127.0.0.1:3000/native223/game.js:7956:386014)
+    at http://127.0.0.1:3000/native223/game.js:7956:387290 @ http://127.0.0.1:3000/native223/:3
+[   53484ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   53488ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343
+[   53701ms] [WARNING] [wx-polyfill][DEMO] 拦截非白名单请求 -> https://incubator-static.easygame2021.com/mix-game/onlineBoard/board.json?t=29938598 @ http://127.0.0.1:3000/native223/:3
+[   53709ms] [WARNING] Download file failed: path: https://incubator-static.easygame2021.com/mix-game/onlineBoard/board.json?t=29938598 message: request:fail demo-blocked https://incubator-static.easygame2021.com/mix-game/onlineBoard/board.json?t=29938598 @ http://127.0.0.1:3000/native223/:3
+[   53788ms] [LOG] [wx-polyfill][WS] send object 15 @ http://127.0.0.1:3000/native223/wx-polyfill.js:326
+[   53805ms] [LOG] [wx-polyfill][WS] recv object 8 @ http://127.0.0.1:3000/native223/wx-polyfill.js:343

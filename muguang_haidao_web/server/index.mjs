@@ -28,6 +28,17 @@ const server = http.createServer(async (req,res) => {
       const token = crypto.randomBytes(24).toString('hex'); tokens.set(token, id);
       return json(res,200,{err_code:0,data:{user:{uid:id,openId:input.code},token,expireMs:Date.now()+86400000}});
     }
+    // v223 local bridge: the original client asks /api/client/login after the
+    // SDK login response. Keep the same response shape, but issue an explicitly
+    // local demo token instead of contacting the production account service.
+    if (url.pathname === '/api/client/login' && req.method === 'POST') {
+      const input = await body(req);
+      if (!input || typeof input !== 'object') return json(res,400,{err_code:1,message:'invalid login body'});
+      const uid = '100001';
+      const token = 'mock_game_token_100001';
+      tokens.set(token, uid);
+      return json(res,200,{err_code:0,errmsg:'',data:{user:{uid,openId:'mock_openid_100001',nickName:'本地验收账号',avatar:''},token,expireMs:Date.now()+86400000}});
+    }
     if (url.pathname === '/play') {res.writeHead(302,{Location:'/play/'});return res.end();}
     if (url.pathname.startsWith('/play/')) {
       if (req.method !== 'GET' && req.method !== 'HEAD') return json(res,405,{error:'method not allowed'});
@@ -198,6 +209,10 @@ const server = http.createServer(async (req,res) => {
 server.on('upgrade', (req,socket,head) => {
   const url = new URL(req.url,'http://local');
   const localDemo = url.pathname === '/local-demo/mushroom/ws/player' && url.searchParams.get('token') === 'mock_game_token_100001';
+  // The v223 local bridge uses the strict path, 223 protocol runtime, and the
+  // same explicitly-scoped demo fixtures as /play/. This is not production
+  // data; it only lets the real 223 client exercise local server logic.
+  const demoLogic = localDemo || url.pathname === '/mushroom/ws/player';
   const activeRt = localDemo ? getProtoRuntime('reference') : rt;
   const uid = localDemo ? '100001' : tokens.get(url.searchParams.get('token'));
   if((url.pathname !== '/mushroom/ws/player' && !localDemo) || !uid) {socket.end('HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n'); return;}
@@ -252,20 +267,20 @@ server.on('upgrade', (req,socket,head) => {
   conn = acceptWebSocket(req,socket,Buffer.alloc(0),(buf,send,close)=>{
     try {
       const msg = activeRt.unpackC2SFrame(buf);
-      if(localDemo) console.log('[local-demo request]',msg.opCode,msg.name,JSON.stringify(msg.data));
+      if(demoLogic) console.log('[local-demo request]',msg.opCode,msg.name,JSON.stringify(msg.data));
       if(!msg.crcValid) return close(1002);
       switch(msg.opCode) {
         case 1001: return reply('HeartBeatAckInfo',{serverTime:Date.now()},true);
-        case 10001: return reply('LS2C_PlayerInfo',{name:'本地测试',liteId:uid,gameData:{userLevel:1,coin:localDemo?demo.coin:0},populationLimitInfo:localDemo?{populationCap:3,mushroomCountCap:200}:{}});
+        case 10001: return reply('LS2C_PlayerInfo',{name:'本地测试',liteId:uid,gameData:{userLevel:1,coin:demoLogic?demo.coin:0},populationLimitInfo:demoLogic?{populationCap:3,mushroomCountCap:200}:{}});
         case 10002: return reply('LS2C_PlayerReadyAckInfo',{ackCode:1,serverTimeMs:Date.now()});
-        case 12005: if(localDemo) return reply('LS2C_UserBaseInfo_Ack',{ackCode:1,userInfo:{guideStageList:demo.guideStages,functionIdList:demoFunctions()}}); break;
-        case 12066: if(localDemo) return reply('LS2C_GetGroupQrcodeAuth_Ack',{ackCode:0}); break;
-        case 12121: if(localDemo) return reply('LS2C_GetGameplayList_Ack',{ackCode:1,gameplays:[]}); break;
-        case 12221: if(localDemo) return reply('LS2C_GetBeachGrowthFundInfo_Ack',{ackCode:1,beachGrowthFundInfoList:[]}); break;
-        case 11079: if(localDemo) return reply('LS2C_GetVisitLogNew_Ack',{ackCode:1,visitLogList:[]}); break;
-        case 12247: if(localDemo) return reply('LS2C_GetRedPointInfo_Ack',{ackCode:1,redPointBits:[]}); break;
-        case 11071: if(localDemo) return reply('LS2C_GetMapItemInfo_Ack',{ackCode:1,items:demoRock?[demoRock]:[]}); break;
-        case 11072: if(localDemo) {
+        case 12005: return reply('LS2C_UserBaseInfo_Ack',{ackCode:1,userInfo:{guideStageList:demo.guideStages,functionIdList:demoFunctions()}});
+        case 12066: return reply('LS2C_GetGroupQrcodeAuth_Ack',{ackCode:0});
+        case 12121: return reply('LS2C_GetGameplayList_Ack',{ackCode:1,gameplays:[]});
+        case 12221: return reply('LS2C_GetBeachGrowthFundInfo_Ack',{ackCode:1,beachGrowthFundInfoList:[]});
+        case 11079: return reply('LS2C_GetVisitLogNew_Ack',{ackCode:1,visitLogList:[]});
+        case 12247: if(demoLogic) return reply('LS2C_GetRedPointInfo_Ack',{ackCode:1,redPointBits:[]}); break;
+        case 11071: if(demoLogic) return reply('LS2C_GetMapItemInfo_Ack',{ackCode:1,items:demoRock?[demoRock]:[]}); break;
+        case 11072: if(demoLogic) {
           if(!demoRock || msg.data.mapItemUid!==demoRock.MapItemUid) return reply('LS2C_ClearMapItem_Start_Ack',{ackCode:2});
           if(demoRock.Status!==0) return reply('LS2C_ClearMapItem_Start_Ack',{ackCode:5});
           const mushroom=demoMushrooms.find(m=>m.MushroomId===msg.data.mushroomId);
@@ -275,7 +290,7 @@ server.on('upgrade', (req,socket,head) => {
           reply('LS2C_ClearMapItem_Start_Ack',{ackCode:1,mapItem:demoRock,consumeList:[]});
           return reply('LS2C_NoticeSyncMushroomData',{mushroom});
         } break;
-        case 11073: if(localDemo) {
+        case 11073: if(demoLogic) {
           if(!demoRock || msg.data.mapItemUid!==demoRock.MapItemUid) return reply('LS2C_ClearMapItem_Finish_Ack',{ackCode:2});
           if(demoRock.Status!==1 || Math.floor(Date.now()/1000)<demoRock.StartClearTime+2) return reply('LS2C_ClearMapItem_Finish_Ack',{ackCode:3});
           // The old config specifies two seconds, refreshTime 1 and exchange
@@ -294,7 +309,7 @@ server.on('upgrade', (req,socket,head) => {
           reply('LS2C_SyncGameData',{coin:demo.coin,level:1,prosperity:demo.prosperity});
           return reply('LS2C_SyncTaskState',{taskList:demoTasks()});
         } break;
-        case 11099: if(localDemo) {
+        case 11099: if(demoLogic) {
           // The old client can poll at the exact refresh second, before it has
           // purged the cooldown entry. Delay this demo response until the next
           // second so its normal ACK handler can remove the stale instance.
@@ -313,14 +328,14 @@ server.on('upgrade', (req,socket,head) => {
           if(delay) {setTimeout(sendRefresh,delay).unref();return;}
           sendRefresh();return;
         } break;
-        case 12031: if(localDemo) return reply('LS2C_GetMushroomGachaInfo_Ack',{
+        case 12031: if(demoLogic) return reply('LS2C_GetMushroomGachaInfo_Ack',{
           ackCode:1,houseLevel:demoGachaLevel,totalDrawCount:demo.gachaDrawCount,
           nextUpgradeConsumeItemList:[{ItemId:1,ItemCount:[0,500,1000,1500][demoGachaLevel]}],
           nextUpgradeRequiredUserProsperity:demoGachaLevel===3?700:100,nextUpgradeRequiredGachaCount:[0,2,5,8][demoGachaLevel],
           populationLimitInfo:{populationCap:demoGachaLevel===3?6:3,mushroomCountCap:200},
           gachaTypeConsumeInfoList:[{gachaType:2,consumeItemList:[{ItemId:4006,ItemCount:10,ItemType:107}]},{gachaType:3,consumeItemList:[{ItemId:4006,ItemCount:100,ItemType:107}]}],
         }); break;
-        case 12032: if(localDemo) {
+        case 12032: if(demoLogic) {
           // The old table defines exchange 40 (10 dew) for one premium draw.
           // The actual random pool/service is unknown: use a fixed existing
           // config for this local acceptance fixture, not a claimed drop rate.
@@ -334,7 +349,7 @@ server.on('upgrade', (req,socket,head) => {
           reply('LS2C_MushroomGachaDraw_Ack',{ackCode:1,mushroomInfoList:[hatched],currentDrawConsumeItemList:[{ItemId:4006,ItemCount:10,ItemType:107}],totalDrawCount:demo.gachaDrawCount,gachaTypeConsumeInfoList:[{gachaType:2,consumeItemList:[{ItemId:4006,ItemCount:10,ItemType:107}]},{gachaType:3,consumeItemList:[{ItemId:4006,ItemCount:100,ItemType:107}]}]});
           return reply('LS2C_SyncTaskState',{taskList:demoTasks()});
         } break;
-        case 12033: if(localDemo) {
+        case 12033: if(demoLogic) {
           // Reconstruct only levels 1→2 and 2→3. Requirements refer to the
           // current level's exchange and cumulative draw count in old tables.
           if(demoGachaLevel>=3) return reply('LS2C_MushroomGachaLevelUp_Ack',{ackCode:2});
@@ -348,18 +363,18 @@ server.on('upgrade', (req,socket,head) => {
           reply('LS2C_SyncGameData',{coin:demo.coin,level:1,prosperity:demo.prosperity});
           return reply('LS2C_SyncTaskState',{taskList:demoTasks()});
         } break;
-        case 11042: if(localDemo) return reply('LS2C_GetBeachVisitLog_Ack',{ackCode:1,visitLogList:[]}); break;
-        case 11100: if(localDemo) {
+        case 11042: if(demoLogic) return reply('LS2C_GetBeachVisitLog_Ack',{ackCode:1,visitLogList:[]}); break;
+        case 11100: if(demoLogic) {
           if(beachTile?.Status!==1 || msg.data.fromUId!==uid || msg.data.toUId!==uid || !msg.data.isVisit) return reply('LS2C_GetOtherBeachInfo_Ack',{ackCode:2});
           return reply('LS2C_GetOtherBeachInfo_Ack',{ackCode:1,playerBaseInfo:beachOwner,isVisit:true,beachLevel,populationLevel:1,freeRefreshTime:beachFreeRefreshTime,itemRefreshCount:beachItemRefreshCount,tugLane:beachLanes,deployedMushroomIdList:beachDeployed,visitorList:[]});
         } break;
-        case 11101: if(localDemo) return reply('LS2C_TransportBeanInfo_Ack',{ackCode:beachTile?.Status===1?1:0,tugLane:beachCarryTimer?[beachLanes[3]]:[],assistTugLane:[],mineAssistTugLane:[]}); break;
-        case 11109: if(localDemo) {
+        case 11101: if(demoLogic) return reply('LS2C_TransportBeanInfo_Ack',{ackCode:beachTile?.Status===1?1:0,tugLane:beachCarryTimer?[beachLanes[3]]:[],assistTugLane:[],mineAssistTugLane:[]}); break;
+        case 11109: if(demoLogic) {
           // No remote players are simulated. A valid empty list lets the
           // level-2 visit introduction open without inventing online users.
           return reply('LS2C_GetBeachRecommendedList_Ack',{ackCode:beachLevel>=2 && beachTile?.Status===1?1:2,playerBaseDataList:[],beachExtraInfoList:[],enemyPlayerBaseDataList:[],enemyBeachExtraInfoList:[]});
         } break;
-        case 11131: if(localDemo) {
+        case 11131: if(demoLogic) {
           const ids=msg.data.mushroomIdList||[];
           if(beachTile?.Status!==1) return reply('LS2C_UpdateDeployedMushroomList_Ack',{ackCode:0});
           if(ids.some(id=>!demoMushrooms.some(m=>m.MushroomId===id))) return reply('LS2C_UpdateDeployedMushroomList_Ack',{ackCode:2});
@@ -369,7 +384,7 @@ server.on('upgrade', (req,socket,head) => {
           beachDeployed=[...ids];
           return reply('LS2C_UpdateDeployedMushroomList_Ack',{ackCode:1,deployedMushroomIdList:beachDeployed});
         } break;
-        case 11102: if(localDemo) {
+        case 11102: if(demoLogic) {
           const ids=msg.data.mushroomIds||[];
           if(beachTile?.Status!==1 || msg.data.ownerId!==uid || msg.data.laneIndexId!==3 || ![1,2001,11001].includes(beachLanes[3].laneConfigId) || beachCarryTimer || beachRewardPending) return reply('LS2C_ChangeCamp_Ack',{ackCode:2});
           if(ids.length!==1 || msg.data.itemCount || msg.data.itemId) return reply('LS2C_ChangeCamp_Ack',{ackCode:3});
@@ -397,7 +412,7 @@ server.on('upgrade', (req,socket,head) => {
           beachCarryTimer.unref();
           return;
         } break;
-        case 11103: if(localDemo) {
+        case 11103: if(demoLogic) {
           // Free interval and refresh-card costs come from cfg_gdwavelevel /
           // GDCommon. Contents and the per-connection count are demo choices.
           if(beachTile?.Status!==1 || beachCarryTimer || beachRewardPending || ![1,2].includes(msg.data.refreshType)) return reply('LS2C_SyncRefreshBeach_Ack',{ackCode:0});
@@ -416,7 +431,7 @@ server.on('upgrade', (req,socket,head) => {
           Object.assign(beachLanes[3],{serialId:`local-beach-3-refresh-${beachCarryCount}-${beachItemRefreshCount}`,laneConfigId:beachLevel>=2?11001:2001,optionTs:0,finishTs:0,defender:emptyBeachTeam()});
           return reply('LS2C_SyncRefreshBeach_Ack',{ackCode:1,ownerId:uid,tugLane:beachLanes,consumeList,freeRefreshTime:beachFreeRefreshTime,itemRefreshCount:beachItemRefreshCount,adRefreshCount:0});
         } break;
-        case 11104: if(localDemo) {
+        case 11104: if(demoLogic) {
           if(beachTile?.Status!==1) return reply('LS2C_GetTugLaneAward_Ack',{ackCode:0});
           // The first two packages contain 3–6 units; supply chest item 7107
           // can give 3–5 dew. Fixed 3 / 3 / 5 are demo outcomes, not RNG.
@@ -426,14 +441,14 @@ server.on('upgrade', (req,socket,head) => {
           if(itemId) {demo.items[itemId]=(demo.items[itemId]||0)+itemCount;beachRewardPending=null;}
           return reply('LS2C_GetTugLaneAward_Ack',{ackCode:1,itemList:[],rewardInfo:{rewardList}});
         } break;
-        case 12015: if(localDemo) {
+        case 12015: if(demoLogic) {
           if(msg.data.system!==2 || beachTile?.Status!==1) return reply('LS2C_Get_Upgrade_Cost_Ack',{ackCode:0,system:msg.data.system});
           // Supply current-level cost so the old beach panel initializes;
           // later upgrade execution remains intentionally unsupported.
           const coin=beachLevel===1?1000:1500;
           return reply('LS2C_Get_Upgrade_Cost_Ack',{ackCode:1,system:2,userProsperity:70,itemList:[{ItemId:4001,ItemCount:3,ItemType:107},{ItemId:1,ItemCount:coin}]});
         } break;
-        case 11105: if(localDemo) {
+        case 11105: if(demoLogic) {
           if(beachTile?.Status!==1) return reply('LS2C_C2LS_UpgradeBeach_Ack',{ackCode:0});
           if(beachLevel!==1) return reply('LS2C_C2LS_UpgradeBeach_Ack',{ackCode:3});
           // Current-level exchange 3101: 1000 coins and three shells. Only
@@ -445,10 +460,10 @@ server.on('upgrade', (req,socket,head) => {
           reply('LS2C_SyncGameData',{coin:demo.coin,level:1,prosperity:demo.prosperity});
           return reply('LS2C_SyncTaskState',{taskList:demoTasks()});
         } break;
-        case 11080: if(localDemo) return reply('LS2C_GetTradeShipInfo_Ack',{
+        case 11080: if(demoLogic) return reply('LS2C_GetTradeShipInfo_Ack',{
           ackCode:1,tradeShipInfo:portTile?.Status===1?[demoShip,{shipId:2,state:0,cargoHold:[]},{shipId:3,state:0,cargoHold:[]}]:[],isDailyLimitEnabled:false
         }); break;
-        case 11081: if(localDemo) {
+        case 11081: if(demoLogic) {
           if(portTile?.Status!==1 || msg.data.shipId!==1 || demoShip.state!==1) return reply('LS2C_TradeShipOrder_Ack',{ackCode:2});
           const ids=msg.data.cargoHoldId||[];
           if(!ids.length || new Set(ids).size!==ids.length || ids.some(id=>!demoShip.cargoHold.some(h=>h.cargoHoldId===id && !h.isCompleted)))
@@ -461,7 +476,7 @@ server.on('upgrade', (req,socket,head) => {
           reply('LS2C_TradeShipOrder_Ack',{ackCode:1,tradeShipInfo:demoShip,cargoHoldId:ids,requestCargoHoldId:ids,consumeList:[{ItemId:1,ItemCount:cost}],experienceList:[]});
           return reply('LS2C_SyncGameData',{coin:demo.coin,level:1,prosperity:demo.prosperity});
         } break;
-        case 11082: if(localDemo) {
+        case 11082: if(demoLogic) {
           if(portTile?.Status!==1 || msg.data.shipId!==1 || demoShip.state!==2) return reply('LS2C_StartTradeShip_Ack',{ackCode:2});
           const now=Math.floor(Date.now()/1000);
           demoShip={...demoShip,state:3,departTime:now,returnTime:now+5,todaySentCount:demoShip.todaySentCount+1};
@@ -470,7 +485,7 @@ server.on('upgrade', (req,socket,head) => {
           reply('LS2C_StartTradeShip_Ack',{ackCode:1,tradeShipInfo:demoShip,isDailyLimitEnabled:false});
           return reply('LS2C_SyncTaskState',{taskList:demoTasks()});
         } break;
-        case 11083: if(localDemo) {
+        case 11083: if(demoLogic) {
           if(portTile?.Status!==1 || msg.data.shipId!==1 || demoShip.state!==3 || Math.floor(Date.now()/1000)<demoShip.returnTime)
             return reply('LS2C_ClaimTradeShipReward_Ack',{ackCode:2});
           // Reward for four copies of order 1101201: 3 shovels apiece.
@@ -479,8 +494,8 @@ server.on('upgrade', (req,socket,head) => {
           demoShip={...makeFirstShip(),todaySentCount:sent};
           return reply('LS2C_ClaimTradeShipReward_Ack',{ackCode:1,tradeShipInfo:demoShip,obtainList:[{ItemId:2001,ItemCount:12,ItemType:103}]});
         } break;
-        case 12022: if(localDemo) return reply('LS2C_GetProductionBuildingList_Ack',{ackCode:1,buildingList:demoBuildings()}); break;
-        case 12023: if(localDemo) {
+        case 12022: if(demoLogic) return reply('LS2C_GetProductionBuildingList_Ack',{ackCode:1,buildingList:demoBuildings()}); break;
+        case 12023: if(demoLogic) {
           if(msg.data.buildingId===2020) {
             if(!secondFarmBuilding) return reply('LS2C_MushroomUpDownProductionBuilding_Ack',{ackCode:3});
             const mushroom=demoMushrooms.find(m=>m.MushroomId===msg.data.mushroomId);
@@ -504,7 +519,7 @@ server.on('upgrade', (req,socket,head) => {
           return reply('LS2C_NoticeSyncMushroomData',{mushroom:demoMushroom});
         } break;
 
-        case 12024: if(localDemo) {
+        case 12024: if(demoLogic) {
           if(msg.data.buildingId===2020) {
             if(!secondFarmBuilding) return reply('LS2C_ProductionBuildingLevelUp_Ack',{ackCode:2});
             const level=secondFarmBuilding.BuildingLevel;
@@ -534,7 +549,7 @@ server.on('upgrade', (req,socket,head) => {
           reply('LS2C_SyncGameData',{coin:demo.coin,level:1,prosperity:demo.prosperity});
           return reply('LS2C_SyncTaskState',{taskList:demoTasks()});
         } break;
-        case 12025: if(localDemo) {
+        case 12025: if(demoLogic) {
           if(msg.data.buildingId===2020) {
             if(!secondFarmBuilding) return reply('LS2C_CollectProductionBuilding_Ack',{ackCode:2});
             if(!secondFarmBuilding.MushroomId || Date.now()<secondFarmNextCollectMs) return reply('LS2C_CollectProductionBuilding_Ack',{ackCode:4});
@@ -562,8 +577,8 @@ server.on('upgrade', (req,socket,head) => {
           if(questChanged || demo.npcTasks.length) return reply('LS2C_SyncTaskState',{taskList:demoTasks()});
           return;
         } break;
-        case 12038: if(localDemo) return reply('LS2C_GetMapTileList_Ack',{ackCode:1,mapTileInfoList:demoTiles()}); break;
-        case 12039: if(localDemo) {
+        case 12038: if(demoLogic) return reply('LS2C_GetMapTileList_Ack',{ackCode:1,mapTileInfoList:demoTiles()}); break;
+        case 12039: if(demoLogic) {
           if(msg.data.tileId===2020) {
             if(secondFarmTile) return reply('LS2C_ExpandMapTile_Ack',{ackCode:3});
             if(demo.tile?.Status!==1 || demo.task.taskId!==10161) return reply('LS2C_ExpandMapTile_Ack',{ackCode:5});
@@ -618,7 +633,7 @@ server.on('upgrade', (req,socket,head) => {
           if(demo.npcTasks.length) return reply('LS2C_SyncTaskState',{taskList:demo.npcTasks});
           return;
         } break;
-        case 12040: if(localDemo) {
+        case 12040: if(demoLogic) {
           if(msg.data.tileId===2020) {
             if(!secondFarmTile) return reply('LS2C_ExpandMapTileConfirm_Ack',{ackCode:2});
             if(secondFarmTile.Status!==2 || Date.now()<secondFarmUnlockAtMs) return reply('LS2C_ExpandMapTileConfirm_Ack',{ackCode:3});
@@ -654,14 +669,14 @@ server.on('upgrade', (req,socket,head) => {
           demo.prosperity+=110; // cfg_gdextend 2010 prosperityAward
           return reply('LS2C_ExpandMapTileConfirm_Ack',{ackCode:1,mapTileInfoList:demoTiles(),buildingList:demoBuildings(),functionIdList:[18],obtainList:[]});
         } break;
-        case 12010: if(localDemo) {
+        case 12010: if(demoLogic) {
           const id=msg.data.guideStageId;
           if(!demo.guideStages.includes(id)) demo.guideStages.push(id);
           return reply('LS2C_SetGuideFinish_Ack',{ackCode:1,guideStageId:id});
         } break;
         // Fixture uses the first quest row in the old mirror, not a recovered player save.
-        case 11068: if(localDemo) return reply('LS2C_GetTaskList_Ack',{ackCode:1,taskList:demoTasks()}); break;
-        case 11069: if(localDemo) {
+        case 11068: if(demoLogic) return reply('LS2C_GetTaskList_Ack',{ackCode:1,taskList:demoTasks()}); break;
+        case 11069: if(demoLogic) {
           const taskId=msg.data.taskId;
           if(taskId===2006) {
             if(!beachNewbieTask) return reply('LS2C_GetTaskReward_Ack',{ackCode:2,taskId});
@@ -751,24 +766,28 @@ server.on('upgrade', (req,socket,head) => {
           return;
         } break;
 
-        case 11126: if(localDemo) return reply('LS2C_GetAllShopInfo_Ack',{ackCode:1,shopInfoList:[]}); break;
-        case 12223: if(localDemo) return reply('LS2C_GetOutsideSDKTaskInfo_Ack',{ackCode:1,taskList:[]}); break;
-        case 11117: if(localDemo) return reply('LS2C_GetGiftSkuList_Ack',{code:1,configGiftSku:[],configDaysGift:[],configDirectGift:[]}); break;
-        case 12088: if(localDemo) return reply('LS2C_GetActivitySyncList_Ack',{ackCode:1,activityList:[]}); break;
+        case 11126: if(demoLogic) return reply('LS2C_GetAllShopInfo_Ack',{ackCode:1,shopInfoList:[]}); break;
+        case 12223: if(demoLogic) return reply('LS2C_GetOutsideSDKTaskInfo_Ack',{ackCode:1,taskList:[]}); break;
+        case 11117: if(demoLogic) return reply('LS2C_GetGiftSkuList_Ack',{code:1,configGiftSku:[],configDaysGift:[],configDirectGift:[]}); break;
+        case 11118: return reply('LS2C_GetGiftInfo_Ack',{code:1,claimableGiftList:[],purchasableGiftList:[],entitlementList:[]});
+        case 12088: if(demoLogic) return reply('LS2C_GetActivitySyncList_Ack',{ackCode:1,activityList:[]}); break;
 
-        case 11031: if(localDemo) return reply('LS2C_GetVisitLog_Ack',{ackCode:1,visitLogList:[]}); break;
-        case 12076: if(localDemo) return reply('LS2C_SignInInfo',{ackCode:1}); break;
-        case 12046: if(localDemo) return reply('LS2C_GetMushroomCollectionInfo_Ack',{ackCode:1}); break;
-        case 11020: if(localDemo) return reply('LS2C_GetMushroomCodexInfo_Ack',{ackCode:1}); break;
+        case 11031: if(demoLogic) return reply('LS2C_GetVisitLog_Ack',{ackCode:1,visitLogList:[]}); break;
+        case 12076: if(demoLogic) return reply('LS2C_SignInInfo',{ackCode:1}); break;
+        case 12046: if(demoLogic) return reply('LS2C_GetMushroomCollectionInfo_Ack',{ackCode:1}); break;
+        case 11020: if(demoLogic) return reply('LS2C_GetMushroomCodexInfo_Ack',{ackCode:1}); break;
 
         // Basic fixtures; local-demo has connection-scoped mushrooms and coins.
-        case 11004: return reply('LS2C_GetMushroomList_Ack',{ackCode:1,mushroomList:localDemo?demoMushrooms:[]});
-        case 11058: return reply('LS2C_GetItemList_Ack',{ackCode:1,items:localDemo?[{ItemId:1,ItemCount:demo.coin},...Object.entries(demo.items).map(([id,count])=>({ItemId:Number(id),ItemCount:count,ItemType:Number(id)===2001?103:Number(id)===4000?108:107}))]:[]});
+        case 11004: return reply('LS2C_GetMushroomList_Ack',{ackCode:1,mushroomList:demoLogic?demoMushrooms:[]});
+        case 11058: return reply('LS2C_GetItemList_Ack',{ackCode:1,items:demoLogic?[{ItemId:1,ItemCount:demo.coin},...Object.entries(demo.items).map(([id,count])=>({ItemId:Number(id),ItemCount:count,ItemType:Number(id)===2001?103:Number(id)===4000?108:107}))]:[]});
         case 11096: return reply('LS2C_GetMailListAck',{code:0,mailList:[]});
-        default: console.log('[unsupported opcode]', msg.opCode, msg.name); if(!localDemo) return close(1008); return;
+        default: console.log('[unsupported opcode]', msg.opCode, msg.name); if(!demoLogic) return close(1008); return;
       }
       // A local-demo-only case was requested on the strict endpoint.
-      if (!localDemo) return close(1008);
+      if (!demoLogic) {
+        console.log('[strict endpoint rejected opcode]', msg.opCode, msg.name);
+        return close(1008);
+      }
     } catch(e) { console.error('[ws]',e.message); close(1002); }
   });
   if(conn) {

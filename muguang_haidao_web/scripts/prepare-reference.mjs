@@ -24,7 +24,10 @@ export async function prepareReference(){
   const stage=fs.mkdtempSync(path.join(path.dirname(referenceDir),'reference-'));
   try {
     const producer=spawn('git',['archive',REFERENCE_COMMIT,...['web','cdn_mirror','local_fallback','protocol_dump'].map(x=>`${source}/${x}`)],{cwd:repo,stdio:['ignore','pipe','inherit']});
-    const consumer=spawn('tar',['-x','-C',stage,'--strip-components=2'],{stdio:['pipe','ignore','inherit']});
+    // GNU tar on Windows treats backslashes as escape characters, so pass a
+    // POSIX-style absolute path even though Node produced a Windows path.
+    const tarStage = stage.replaceAll('\\', '/');
+    const consumer=spawn('tar',['-x','-C',tarStage,'--strip-components=2'],{stdio:['pipe','ignore','inherit']});
     producer.stdout.pipe(consumer.stdin);
     consumer.stdin.on('error',()=>{});
     const exit=p=>new Promise((resolve,reject)=>{p.on('error',reject);p.on('close',code=>code===0?resolve():reject(Error(`进程退出 ${code}`)));});

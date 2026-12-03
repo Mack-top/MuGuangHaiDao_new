@@ -185,6 +185,9 @@
     // Route the exact original CDN through the same-origin local cache/proxy.
     var cdn = /^https:\/\/incubator-static\.easygame2021\.com\/mix-game\/mr_wx_online\/(.*)$/i.exec(u);
     if (cdn) return '/__cdn__/' + cdn[1];
+    // Local bridge: route the v223 account service to the local login endpoint.
+    var account = /^https:\/\/(?:third-account|game-account)\.easygame2021\.com(\/.*)$/i.exec(u);
+    if (account) return account[1];
     var m = /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?(\/.*)?$/i.exec(u);
     if (m) return m[1] || '/';
     return u;
@@ -196,6 +199,30 @@
     var method = (opts.method || 'GET').toUpperCase();
     var task = { abort: function () { if (xhr) xhr.abort(); } };
     var xhr = null;
+
+    // ===== 本地桥接：把 SDK 登录响应替换为明确的本地演示账号 =====
+    // 这不是真实微信身份或生产登录；只用于让 223 客户端继续进入本地场景。
+    if (DEMO_MODE && /\/wx\/authorized(?:[?#]|$)/.test(url)) {
+      console.log('[wx-polyfill][LOCAL-BRIDGE] 拦截 SDK 登录 /wx/authorized -> 本地演示账号');
+      var mockAuth = {
+        error_code: 0, error_message: '',
+        data: {
+          authInfo: {
+            uid: '100001', is_new: 0, is_reactive_user: 0, re_active_day: 31,
+            platform: 'wx', ad_open: false, openId: 'mock_openid_100001',
+            access_token: 'mock_access_token_100001', username: '本地验收账号',
+            is_bind_phone: 1
+          },
+          payInfo: {}, videoInfo: {}
+        }
+      };
+      setTimeout(function () {
+        var res = { statusCode: 200, data: mockAuth, header: {}, errMsg: 'request:ok' };
+        opts.success && opts.success(res);
+        opts.complete && opts.complete(res);
+      }, 80);
+      return task;
+    }
 
     // 223 harness: do not fabricate successful production login responses.
     // ===== 离线演示：拦截非白名单外部请求，不连真实游戏/第三方服务 =====
@@ -272,6 +299,14 @@
 
   function wsConnect(opts) {
     var url = opts.url;
+    // ===== 本地桥接：把 223 游戏服 WebSocket 改到本地协议端点 =====
+    // 本地端点只实现已验证的 223 消息，其他 opcode 会显式拒绝。
+    var target;
+    try { target = new URL(url); } catch (e) {}
+    if (target && target.pathname === '/mushroom/ws/player') {
+      url = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + target.pathname + target.search;
+      console.log('[wx-polyfill][LOCAL-BRIDGE] 游戏服 WebSocket -> 本地端点');
+    }
     console.log('[wx-polyfill][WS] connect ->', url);
     // ===== 离线演示：非白名单主机不连真实游戏服 =====
     if (DEMO_MODE && !/^wss?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(url)) {
@@ -426,6 +461,43 @@
   // ---------- assemble wx ----------
   var noop = function () {};
   var successNoop = function (o) { o && o.success && o.success({}); };
+
+  // Forward browser pointer input as WeChat-style touch events for the original
+  // engine. The mini-game adapter dispatches plain objects; browsers require a
+  // native Event, so wrap those before forwarding.
+  var browserDispatch = document.dispatchEvent.bind(document);
+  document.dispatchEvent = function (event) {
+    if (event instanceof Event) return browserDispatch(event);
+    var wrapped = new Event(event.type);
+    ['touches', 'targetTouches', 'changedTouches'].forEach(function (key) {
+      Object.defineProperty(wrapped, key, { value: event[key] || [] });
+    });
+    return browserDispatch(wrapped);
+  };
+  var touchCallbacks = { start: [], move: [], end: [], cancel: [] };
+  var activePointers = new Map();
+  function touchPoint(e) {
+    var rect = ensureCanvas().getBoundingClientRect();
+    return { identifier: e.pointerId, clientX: e.clientX - rect.left, clientY: e.clientY - rect.top,
+      pageX: e.clientX - rect.left, pageY: e.clientY - rect.top, force: e.pressure };
+  }
+  ['start', 'move', 'end', 'cancel'].forEach(function (kind) {
+    var eventName = { start: 'pointerdown', move: 'pointermove', end: 'pointerup', cancel: 'pointercancel' }[kind];
+    ensureCanvas().addEventListener(eventName, function (e) {
+      if (kind === 'start') { activePointers.set(e.pointerId, touchPoint(e)); try { e.target.setPointerCapture(e.pointerId); } catch (_) {} }
+      else if (!activePointers.has(e.pointerId)) return;
+      var point = touchPoint(e);
+      if (kind === 'move') activePointers.set(e.pointerId, point);
+      if (kind === 'end' || kind === 'cancel') activePointers.delete(e.pointerId);
+      var info = { touches: Array.from(activePointers.values()), changedTouches: [point], timeStamp: e.timeStamp };
+      touchCallbacks[kind].slice().forEach(function (cb) { cb(info); });
+      e.preventDefault();
+    });
+  });
+  ensureCanvas().style.touchAction = 'none';
+  function onTouch(kind, cb) { if (typeof cb === 'function') touchCallbacks[kind].push(cb); }
+  function offTouch(kind, cb) { touchCallbacks[kind] = cb ? touchCallbacks[kind].filter(function (item) { return item !== cb; }) : []; }
+
   var wx = {
     env: { USER_DATA_PATH: 'wxfile://usr', SDKVersion: '3.18.1' },
     getSystemInfoSync: sysInfo,
@@ -503,8 +575,14 @@
     offHide: noop,
     onAppShow: function (cb) { global.addEventListener('focus', cb); },
     onAppHide: function (cb) { global.addEventListener('blur', cb); },
-    onTouchStart: noop, onTouchMove: noop, onTouchEnd: noop, onTouchCancel: noop,
-    offTouchStart: noop, offTouchMove: noop, offTouchEnd: noop, offTouchCancel: noop,
+    onTouchStart: function (cb) { onTouch('start', cb); },
+    onTouchMove: function (cb) { onTouch('move', cb); },
+    onTouchEnd: function (cb) { onTouch('end', cb); },
+    onTouchCancel: function (cb) { onTouch('cancel', cb); },
+    offTouchStart: function (cb) { offTouch('start', cb); },
+    offTouchMove: function (cb) { offTouch('move', cb); },
+    offTouchEnd: function (cb) { offTouch('end', cb); },
+    offTouchCancel: function (cb) { offTouch('cancel', cb); },
     onMouseDown: noop, onMouseMove: noop, onMouseUp: noop, onWheel: noop,
     offMouseDown: noop, offMouseMove: noop, offMouseUp: noop, offWheel: noop,
     onKeyDown: noop, onKeyUp: noop, offKeyDown: noop, offKeyUp: noop,

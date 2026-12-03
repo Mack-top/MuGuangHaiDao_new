@@ -28,15 +28,44 @@ try {
   assert((await page.screenshot()).length>20000,'场景截图疑似空白');
   assert.match(await page.locator('#notice').textContent(),/仅加载场景诊断/);
   console.log('通过：Chromium 启动 223 原版主场景并执行 script 分包（仅场景诊断，不代表玩法可用）。');
+
+  // 223 standard-start UI click smoke test. The viewport is fixed before
+  // navigation because the engine captures system info at startup; changing
+  // it afterwards breaks hit testing even though the canvas still renders.
+  const clickPage=await browser.newPage({viewport:{width:750,height:1334}});
+  const clickLogStart=serverLog.length;
+  await clickPage.goto(`http://127.0.0.1:${port}/native223/`);
+  const clickReady=Date.now()+40000;
+  while(Date.now()<clickReady && !serverLog.slice(clickLogStart).includes('11068 C2LS_GetTaskList')) await clickPage.waitForTimeout(200);
+  assert(serverLog.slice(clickLogStart).includes('11068 C2LS_GetTaskList'),'223 标准启动未完成初始化');
+  await clickPage.waitForTimeout(3000);
+  await clickPage.mouse.click(375,615); // wake the sleeping mushroom
+  await clickPage.waitForTimeout(6000);
+  await clickPage.mouse.click(375,450); // open the farm build panel
+  await clickPage.waitForTimeout(6000);
+  await clickPage.mouse.click(380,920); // confirm reclamation
+  const expanded=Date.now()+10000;
+  while(Date.now()<expanded && !serverLog.slice(clickLogStart).includes('12039 C2LS_ExpandMapTile')) await clickPage.waitForTimeout(200);
+  assert(serverLog.slice(clickLogStart).includes('12039 C2LS_ExpandMapTile'),'223 UI 点击未触发开垦请求');
+  assert((await clickPage.screenshot()).length>20000,'223 点击后截图疑似空白');
+  await clickPage.close();
+  console.log('通过：223 标准启动 UI 点击链路（叫醒蘑菇→锤子→开垦）触发 C2LS_ExpandMapTile。');
+  if (process.env.ONLY_223 === '1') {
+    await browser.close(); browser=null; child.kill();
+    console.log('通过：仅运行 223 场景与 UI 点击回归。');
+    process.exit(0);
+  }
+
   const oldPage=await browser.newPage({viewport:{width:750,height:1334}});const oldLog=[];
+  const oldServerStart=serverLog.length;
   oldPage.on('console',msg=>oldLog.push(msg.text()));
   oldPage.on('pageerror',error=>oldLog.push(`PAGE ERROR: ${error.stack||error.message}`));
   await oldPage.goto(`http://127.0.0.1:${port}/play/`);
   const oldDeadline=Date.now()+30000;
-  while(Date.now()<oldDeadline && !serverLog.includes('11068 C2LS_GetTaskList')) await oldPage.waitForTimeout(200);
+  while(Date.now()<oldDeadline && !serverLog.slice(oldServerStart).includes('11068 C2LS_GetTaskList')) await oldPage.waitForTimeout(200);
   assert(oldLog.some(x=>x.includes('LoadScene game')),'旧版游戏场景未加载');
   assert(oldLog.some(x=>x.includes('[WS] OPEN')),'旧版模拟服务未连接');
-  assert(serverLog.includes('12038 C2LS_GetMapTileList') && serverLog.includes('11068 C2LS_GetTaskList'),'旧版地图初始化未完成');
+  assert(serverLog.slice(oldServerStart).includes('12038 C2LS_GetMapTileList') && serverLog.slice(oldServerStart).includes('11068 C2LS_GetTaskList'),'旧版地图初始化未完成');
   await oldPage.evaluate(()=>{window.__touchTest=null;wx.onTouchStart(e=>{window.__touchTest=e.changedTouches[0]})});
   await oldPage.mouse.click(550,300);
   const touch=await oldPage.evaluate(()=>window.__touchTest);
