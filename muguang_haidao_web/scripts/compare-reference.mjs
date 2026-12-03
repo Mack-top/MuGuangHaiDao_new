@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {referenceDir, referenceReady, REFERENCE_COMMIT} from './prepare-reference.mjs';
+import {ensureUnpackedAssets} from './wxapkg-unpacker.mjs';
+if(!referenceReady()) throw Error('请先执行 npm run prepare-reference');
+const input=ensureUnpackedAssets();
+const read=p=>fs.readFileSync(p,'utf8');
+const settings=p=>JSON.parse(read(p)).assets.bundleVers;
+const versions222=settings(path.join(referenceDir,'web/src/settings.f38d5.json'));
+const versions223=settings(path.join(input.unpackDir,'src/settings.5683d.json'));
+const modules=p=>new Set([...read(p).matchAll(/System\.register\("chunks:\/\/\/_virtual\/([^\"]+)/g)].map(x=>x[1]));
+const a=modules(path.join(referenceDir,'web/subpackages/script/game.js'));
+const b=modules(input.subScriptPath);
+const config=JSON.parse(read(path.join(referenceDir,'cdn_mirror/mix-game/mr_wx_online/remote/resources/config.1be56.json')));
+const table=JSON.parse(read(path.join(referenceDir,'cdn_mirror/mix-game/mr_wx_online/remote/resources/import/f8/f8bc7549-44fd-44aa-b1bd-1ca648f80150.0f004.json')))[5][0][2];
+const interest=['data/luban/tables','prefab/game-ui/MainUI/UIMainPanel','prefab/common/BottomTabPanel','prefab/login/GameLoginPanel','prefab/common/GamePrivacyAndUserPanel'];
+console.log(JSON.stringify({referenceCommit:REFERENCE_COMMIT,referenceBundleVersions:versions222,current223BundleVersions:versions223,referenceScriptModules:a.size,current223ScriptModules:b.size,only223:[...b].filter(x=>!a.has(x)).sort(),onlyReference:[...a].filter(x=>!b.has(x)).sort(),referenceResourcePaths:interest.filter(p=>Object.values(config.paths).some(v=>v[0]===p)),referenceTableCount:Object.keys(table).length,referenceTableRows:Object.values(table).reduce((n,v)=>n+(Array.isArray(v)?v.length:0),0)},null,2));
