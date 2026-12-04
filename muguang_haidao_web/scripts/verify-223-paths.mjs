@@ -487,14 +487,30 @@ try {
   await ensureGuideGroup(106,1061);
   await waitGuide(1061);await clickMapGuide(1061,'btnIncubationRoom',null);
   await waitGuide(1063);await clickMapGuide(1063,'btnIncubationRoom',null);
-  await waitGuide(1064);await oldPage.mouse.click(235,1090);
+  await waitGuide(1064);
+  // 孵化按钮不能依赖固定坐标 (235,1090)：面板入场动画或引导遮罩未稳时点空，
+  // 12032 从未发出，后续任务进度/蘑菇状态等待必然超时。
+  // 先按引导遮罩/注册按钮投影点击一次，再以“请求是否发出”为准轮询重试。
+  const hatchClick=async()=>{
+    const pos=await projectNode({kind:'any',name:'btnMrEggDraw'})
+      || await projectNode({kind:'panel',panel:'MrEggPanel',name:'btnMrEggDraw'});
+    if(!pos) return false;
+    await oldPage.mouse.click(pos.x,pos.y);
+    return true;
+  };
+  await hatchClick();
+  const hatchDeadline=Date.now()+20000;
+  while(Date.now()<hatchDeadline && !serverLog.includes('12032 C2LS_MushroomGachaDraw')){
+    await hatchClick();
+    await oldPage.waitForTimeout(1000);
+  }
+  assert(serverLog.includes('12032 C2LS_MushroomGachaDraw'), '孵化点击未发送请求');
   await waitTask(10101,1);
   await waitState(async()=>{
     const mr=(await System.import('chunks:///_virtual/MushroomManager.ts')).MRMgr;
     const m=(await System.import('chunks:///_virtual/GameModules.ts')).default;
     return mr.getMushroom('local-test-hatched-1')?.netMrInfo?.MushroomConfigId===10010 && m.Player.PlayerData.getItemCntById(4006)===0;
   },null,{timeout:20000});
-  assert(serverLog.includes('12032 C2LS_MushroomGachaDraw'), '孵化点击未发送请求');
   // 孵化后引导组 106 可能仍停在最后一步（遮罩挡住面板返回按钮）：
   // 按引导遮罩投影点击推进至完成，再以测试驱动方式兜底清理，最后关闭结果面板。
   const advanceGuideMask=async(max=6)=>{
