@@ -109,6 +109,7 @@ try {
     }
     await oldPage.screenshot({path:'.cache/browser-state-failure.png'});
     console.error('浏览器诊断:',oldLog.filter(x=>/error|失败|PAGE ERROR/i.test(x)).slice(-15));
+    console.error('服务端请求尾部:',serverLog.slice(-2500));
     throw Error(`客户端状态等待超时: ${fn}`);
   };
   // A guide can become "showing" before camera movement or the target's

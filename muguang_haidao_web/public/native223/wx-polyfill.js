@@ -185,6 +185,9 @@
     // Route the exact original CDN through the same-origin local cache/proxy.
     var cdn = /^https:\/\/incubator-static\.easygame2021\.com\/mix-game\/mr_wx_online\/(.*)$/i.exec(u);
     if (cdn) return '/__cdn__/' + cdn[1];
+    // Offline demo: serve the announcement-board config from a local stub.
+    var board = /^https:\/\/incubator-static\.easygame2021\.com\/mix-game\/(?:onlineBoard|testBoard)\/(board\.json.*)$/i.exec(u);
+    if (board) return '/onlineBoard/' + board[1];
     // Local bridge: route the v223 account service to the local login endpoint.
     var account = /^https:\/\/(?:third-account|game-account)\.easygame2021\.com(\/.*)$/i.exec(u);
     if (account) return account[1];
@@ -513,22 +516,56 @@
     createImage: function () { return new Image(); },
     createInnerAudioContext: function () {
       var a = new Audio();
-      var audio = {
-        autoplay: false, loop: false, volume: 1, duration: 0, currentTime: 0, paused: true,
-        play: function () { return a.play(); }, pause: function () { a.pause(); },
-        stop: function () { a.pause(); a.currentTime = 0; },
-        destroy: function () { a.pause(); },
-        onCanplay: function (cb) { a.addEventListener('canplay', cb); },
-        onError: function (cb) { a.addEventListener('error', cb); },
-        onEnded: function (cb) { a.addEventListener('ended', cb); },
-        onPlay: noop, onPause: noop, onStop: noop, onTimeUpdate: noop,
-        offCanplay: noop, offError: noop, offEnded: noop
+      // The Cocos audio player calls on/off for Seeked, Play, Pause and Stop
+      // and also calls seek(). Provide a real InnerAudioContext-shaped object
+      // instead of noop stubs, otherwise engine construction throws.
+      var listeners = {};
+      function bind(name, domEvent) {
+        return {
+          on: function (cb) {
+            if (typeof cb !== 'function') return;
+            (listeners[name] = listeners[name] || []).push(cb);
+            a.addEventListener(domEvent, cb);
+          },
+          off: function (cb) {
+            var list = listeners[name] || [];
+            var i = list.indexOf(cb);
+            if (i >= 0) list.splice(i, 1);
+            a.removeEventListener(domEvent, cb);
+          }
+        };
+      }
+      var events = {
+        Canplay: bind('Canplay', 'canplay'),
+        Error: bind('Error', 'error'),
+        Ended: bind('Ended', 'ended'),
+        Play: bind('Play', 'play'),
+        Pause: bind('Pause', 'pause'),
+        Stop: bind('Stop', 'pause'),
+        Seeked: bind('Seeked', 'seeked'),
+        TimeUpdate: bind('TimeUpdate', 'timeupdate')
       };
+      var audio = {
+        autoplay: false,
+        play: function () { return a.play(); },
+        pause: function () { a.pause(); },
+        stop: function () { a.pause(); a.currentTime = 0; },
+        seek: function (t) { a.currentTime = t; return Promise.resolve(); },
+        destroy: function () { a.pause(); }
+      };
+      Object.keys(events).forEach(function (name) {
+        audio['on' + name] = events[name].on;
+        audio['off' + name] = events[name].off;
+      });
       // Rewrite absolute 127.0.0.1 URLs to origin-relative (preview proxy safe).
       try {
-        Object.defineProperty(audio, 'src', {
-          get: function () { return a.src; },
-          set: function (v) { a.src = toFetchable(v); }
+        Object.defineProperties(audio, {
+          src: { get: function () { return a.src; }, set: function (v) { a.src = toFetchable(v); } },
+          currentTime: { get: function () { return a.currentTime; }, set: function (v) { a.currentTime = v; } },
+          duration: { get: function () { return isFinite(a.duration) ? a.duration : 0; } },
+          paused: { get: function () { return a.paused; } },
+          loop: { get: function () { return a.loop; }, set: function (v) { a.loop = !!v; } },
+          volume: { get: function () { return a.volume; }, set: function (v) { a.volume = v; } }
         });
       } catch (e) { audio.src = ''; }
       return audio;
